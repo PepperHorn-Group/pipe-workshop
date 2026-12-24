@@ -70,21 +70,33 @@
   }
 
   // ---------- keys ----------
+  // Computer keys in playing order, by position on the board, so Q is always the top left letter.
+  const BOARD = [...'QWERTYUIOP'].map(c => ['Key' + c, c]).concat([['BracketLeft', '['], ['BracketRight', ']']], [...'ASDFGHJKL'].map(c => ['Key' + c, c]), [['Semicolon', ';'], ['Quote', "'"]], [...'ZXCVBNM'].map(c => ['Key' + c, c]), [['Comma', ','], ['Period', '.'], ['Slash', '/']]);
+  let board = {};                                                   // key code -> {i, f}, lowest note first, then as on screen
   function keys() {
-    $('keys').innerHTML = D.pipes.map((p, i) => {
-      const cls = i === sel ? 'sel' : ''; if (!p.holes.length) { const x = alone(p), n = O.nearest(x.hz); return `<button class="${cls}" data-i="${i}" aria-label="Pipe ${i + 1}, ${n.name}">${n.name}<small>${x.v.k === 'silent' ? 'breath' : sign(n.cents)}</small></button>`; }
-      return Array.from({ length: p.holes.length + 1 }, (_, f) => { const n = O.nearest(alone({ ...p, holes: p.holes.map((h, j) => ({ ...h, open: j < f })) }).hz); return `<button class="${cls}" data-i="${i}" data-f="${f}" aria-label="Pipe ${i + 1}, ${f} holes open, ${n.name}">${n.name}<small>${'○'.repeat(f)}${'●'.repeat(p.holes.length - f)}</small></button>`; }).join('');
-    }).join('');
+    const caps = D.pipes.flatMap((p, i) => Array.from({ length: p.holes.length + 1 }, (_, f) => {
+      const holed = p.holes.length > 0, x = alone(holed ? { ...p, holes: p.holes.map((h, j) => ({ ...h, open: j < f })) } : p), n = O.nearest(x.hz);
+      return { i, f: holed ? f : undefined, midi: n.midi, name: n.name, tip: holed ? `, ${f} holes open` : '', sub: holed ? '○'.repeat(f) + '●'.repeat(p.holes.length - f) : x.v.k === 'silent' ? 'breath' : sign(n.cents) };
+    }));
+    board = {}; [...caps].sort((a, b) => a.midi - b.midi).slice(0, BOARD.length).forEach((c, k) => { const [code, letter] = BOARD[k]; board[code] = { i: c.i, f: c.f }; c.letter = letter; });
+    $('keys').innerHTML = caps.map(c => `<button class="${c.i === sel ? 'sel' : ''}" data-i="${c.i}"${c.f === undefined ? '' : ` data-f="${c.f}"`} aria-label="Pipe ${c.i + 1}${c.tip}, ${c.name}"${c.letter ? ` aria-keyshortcuts="${esc(c.letter)}"` : ''}>${c.letter ? `<kbd>${esc(c.letter)}</kbd>` : ''}${c.name}<small>${c.sub}</small></button>`).join('');
   }
   const kd = new Map();
   $('keys').addEventListener('pointerdown', e => { const b = e.target.closest('button'); if (!b) return; e.preventDefault(); const i = +b.dataset.i; kd.set(e.pointerId, i); try { b.setPointerCapture(e.pointerId); } catch (x) {} choose(i, true); press(i, b.dataset.f === undefined ? undefined : +b.dataset.f); });
   for (const t of ['pointerup', 'pointercancel']) $('keys').addEventListener(t, e => { if (kd.has(e.pointerId)) { release(kd.get(e.pointerId)); kd.delete(e.pointerId); } });
   $('keys').addEventListener('keydown', e => { const b = e.target.closest('button'); if (b && (e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); press(+b.dataset.i, b.dataset.f === undefined ? undefined : +b.dataset.f); } });
   $('keys').addEventListener('keyup', e => { const b = e.target.closest('button'); if (b && (e.key === ' ' || e.key === 'Enter')) release(+b.dataset.i); });
-  const ROW = 'asdfghjkl;\'';
-  addEventListener('keydown', e => { if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; const i = ROW.indexOf(e.key); if (i >= 0 && D.pipes[i]) press(i); });
-  addEventListener('keyup', e => { const i = ROW.indexOf(e.key); if (i >= 0 && D.pipes[i]) release(i); });
-  addEventListener('blur', () => { if (!latch && !tuneT.length) quiet(); });
+  const held = new Map();                                           // key code -> note, in the order pressed
+  const typing = t => /SELECT|TEXTAREA/.test(t.tagName) || (t.tagName === 'INPUT' && t.type !== 'range');
+  addEventListener('keydown', e => {
+    const n = board[e.code]; if (!n || e.ctrlKey || e.metaKey || e.altKey || typing(e.target) || $('picker').open) return;
+    e.preventDefault(); if (e.repeat || held.has(e.code)) return; held.set(e.code, n); press(n.i, n.f);
+  });
+  addEventListener('keyup', e => {
+    const n = held.get(e.code); if (!n) return; held.delete(e.code); if (latch) return;
+    const still = [...held.values()].filter(q => q.i === n.i).pop(); if (!still) release(n.i); else if (still.f !== n.f) press(still.i, still.f);   // back to the note still held on that pipe
+  });
+  addEventListener('blur', () => { held.clear(); if (!latch && !tuneT.length) quiet(); });
 
   // ---------- panel ----------
   const slider = (id, label, v, a, b, st, unit, note = '') => `<label class="sl"><span>${label} <em>${note}</em></span><input type="range" id="${id}" data-k="${id}" min="${a}" max="${b}" step="${st}" value="${v}"><input type="number" data-k="${id}" min="${a}" max="${b}" step="${st}" value="${v}" aria-label="${label} in ${unit}"></label>`;

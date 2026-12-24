@@ -16,7 +16,7 @@ A nine-step tour opens on your first visit and shows you where everything is. Th
 - **Shape the mouth.** Set the cut-up, air slot and mouth width, and see whether the pipe should speak, sound breathy or overblow.
 - **Add key holes** so one pipe can play several notes.
 - **Set up the wind.** Enter your blower's figures, then size the spill hole or weighted flap.
-- **Play it** with the on-screen keys, by tapping the pipes, or with the A to L keys on a keyboard.
+- **Play it** with the on-screen keys, by tapping the pipes, or on a computer keyboard. Q is the lowest note, and the notes rise along that row, then along the A and Z rows. Each on-screen key shows its letter.
 - **See the air** inside each sounding pipe.
 
 | Folded bass pipes with the air showing | Adding a pipe on a phone | The tour |

@@ -26,6 +26,7 @@ button:hover{border-color:currentColor}button:disabled{opacity:.4;cursor:default
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 [aria-pressed=true]{background:var(--red);color:light-dark(#fff,#1a0504);border-color:transparent}
 #keys button{flex:1 0 46px;height:72px;padding:0 2px;border:0;border-radius:6px;background:#fff;color:#16181d;font-size:19px;line-height:1.1;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:inset 0 -5px #0002}
+#keys kbd{display:block;margin:-4px 0 3px;font:600 12px Barlow,sans-serif;color:#5a606b}#keys .on kbd{color:inherit}@media(hover:none) and (pointer:coarse){#keys kbd{display:none}}
 #keys small{display:block;font:500 13px Barlow,sans-serif}
 #keys .sel{box-shadow:inset 0 -5px #d3221f}#keys .on{background:#d3221f;color:#fff}
 #panel{display:flex;flex-direction:column;border-left:1px solid var(--line)}
