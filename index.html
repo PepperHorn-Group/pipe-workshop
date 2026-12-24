@@ -1,8 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
 <meta charset="utf-8">
-<title>Pipe organ workshop</title>
+<title>Pipe Organ Workshop: Design a PVC Pipe Organ in 3D</title>
+<meta name="description" content="A free 3D pipe organ designer in your browser. Choose PVC pipes by note or size, hear them play, set up the blower and print a cut sheet to build it.">
+<link rel="canonical" href="https://pipeorgan.creativeranges.org/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#ffc91f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pipe organ workshop">
+<meta property="og:title" content="Pipe Organ Workshop: Design a PVC Pipe Organ in 3D">
+<meta property="og:description" content="A free 3D pipe organ designer in your browser. Choose PVC pipes by note or size, hear them play, set up the blower and print a cut sheet to build it.">
+<meta property="og:url" content="https://pipeorgan.creativeranges.org/">
+<meta property="og:image" content="https://pipeorgan.creativeranges.org/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A home-made PVC pipe organ in 3D on a yellow background">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://creativeranges.org/#organization","name":"The Creative Ranges Foundation","url":"https://creativeranges.org/"},{"@type":"WebSite","@id":"https://pipeorgan.creativeranges.org/#website","name":"Pipe organ workshop","url":"https://pipeorgan.creativeranges.org/","inLanguage":"en-AU","publisher":{"@id":"https://creativeranges.org/#organization"}},{"@type":["WebApplication","LearningResource"],"@id":"https://pipeorgan.creativeranges.org/#app","name":"Pipe organ workshop","url":"https://pipeorgan.creativeranges.org/","description":"A free 3D pipe organ designer in your browser. Choose PVC pipes by note or size, hear them play, set up the blower and print a cut sheet to build it.","image":"https://pipeorgan.creativeranges.org/img/share.jpg","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Needs JavaScript and WebGL 2","inLanguage":"en-AU","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"AUD"},"learningResourceType":"Simulation","teaches":"How organ pipes work and how to design a PVC pipe organ","featureList":["Up to 30 open or capped pipes from C1 to C7","Pipe lengths and mouths worked out for you","Folded bass pipes and key holes","Blower and spill hole calculator","Playable sound for every pipe","Printable PDF cut sheet"],"subjectOf":{"@type":"WebPage","url":"https://pipeorgan.creativeranges.org/guide.html"},"publisher":{"@id":"https://creativeranges.org/#organization"}}]}</script>
 <meta name="claude:search" content="An interactive three.js simulator for designing a home-made PVC pipe organ. You pick pipe diameters, lengths, bends, caps, mouth cuts and key holes, or pick a note and have the pipe chosen for you, set the blower and spill hole, then play the organ and hear each pipe. It shows a 3D organ on a yellow ground with controls beside it, plus a marking-out list and a printable PDF cut sheet, and a short guided tour for new users. Also known as an organ pipe calculator or flue pipe voicing tool.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
@@ -51,6 +67,7 @@
   <p id="tourp"></p>
   <div class="foot"><span id="tourn" class="soft"></span><button id="tourback">Back</button><button id="tournext" class="main">Next</button></div>
 </div>
+<noscript><p>A free 3D pipe organ designer in your browser. Choose PVC pipes by note or size, hear them play, set up the blower and print a cut sheet to build it. It needs JavaScript. <a href="https://pipeorgan.creativeranges.org/guide.html">Read the guide</a></p></noscript>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="physics.js"></script>
 <script src="audio.js"></script>

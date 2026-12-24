@@ -1,5 +1,10 @@
 *
 !nginx.conf
-!index.html
+!*.html
+!*.txt
+!*.xml
+!favicon.svg
+!apple-touch-icon.png
+!img/
 !*.css
 !*.js

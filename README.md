@@ -77,6 +77,7 @@ Plain JavaScript, loaded in this order:
 | `scene.js` | The 3D view, using three.js r128 |
 | `cutsheet.js` | Turns a design into a PDF, using jsPDF 2.5.1 |
 | `app.js` | The design itself, the controls, the keys and saving |
+| `tools/pages.mjs` | Makes `guide.html`, `sitemap.xml`, `llms.txt` and `robots.txt`. Run `node tools/pages.mjs` after changing `physics.js` |
 | `tour.js` | The guided tour. Its steps are a list at the top of the file |
 
 ## Licence
