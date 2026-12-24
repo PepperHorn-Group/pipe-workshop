@@ -6,6 +6,8 @@ Design a pipe organ from leftover PVC pipe, hear it, then print a cut sheet and 
 
 It runs in a web browser, with no build step and nothing to install. Change a pipe and the 3D view, the note, the airflow and the cut list all follow.
 
+A nine-step tour opens on your first visit and shows you where everything is. The **Tour** button runs it again.
+
 ## What you can do
 
 - **Start from a design** or build your own, up to 30 pipes. There are six to try, including deep folded bass, every semitone, and a pentatonic one with no wrong notes.
@@ -17,9 +19,9 @@ It runs in a web browser, with no build step and nothing to install. Change a pi
 - **Play it** with the on-screen keys, by tapping the pipes, or with the A to L keys on a keyboard.
 - **See the air** inside each sounding pipe.
 
-| Folded bass pipes with the air showing | Adding a pipe on a phone |
-| --- | --- |
-| ![Folded pipes with the air column visible](docs/folded-air.png) | ![Choosing a pipe by its note](docs/add-a-pipe.png) |
+| Folded bass pipes with the air showing | Adding a pipe on a phone | The tour |
+| --- | --- | --- |
+| ![Folded pipes with the air column visible](docs/folded-air.png) | ![Choosing a pipe by its note](docs/add-a-pipe.png) | ![A step of the guided tour](docs/tour.png) |
 
 ## Print a cut sheet
 
@@ -75,6 +77,7 @@ Plain JavaScript, loaded in this order:
 | `scene.js` | The 3D view, using three.js r128 |
 | `cutsheet.js` | Turns a design into a PDF, using jsPDF 2.5.1 |
 | `app.js` | The design itself, the controls, the keys and saving |
+| `tour.js` | The guided tour. Its steps are a list at the top of the file |
 
 ## Licence
 

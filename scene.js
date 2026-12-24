@@ -91,7 +91,7 @@
     const m = Math.max(...out.map(Math.abs)); return out.map(v => v / m);
   }
   function fit() {                                                  // whole organ, clear of the title and the keys
-    const w = orbit.want; if (!w || !cam || !size[1]) return; const phone = innerWidth <= 860, t = Math.tan(cam.fov * Math.PI / 360), top = phone ? 84 : 76, bot = phone ? 72 : 104, free = Math.max(0.35, 1 - (top + bot) / size[1]);
+    const w = orbit.want; if (!w || !cam || !size[1]) return; const phone = innerWidth <= 860, t = Math.tan(cam.fov * Math.PI / 360), top = phone ? 98 : 76, bot = phone ? 72 : 104, free = Math.max(0.35, 1 - (top + bot) / size[1]);
     orbit.r = Math.max(MM(w.H) / 2 / t / free * 1.02, MM(w.W) / 2 / t / cam.aspect) + 1.5; orbit.x = 0; orbit.z = 0;
     orbit.y = MM(w.H) / 2 + (top - bot) / 2 / size[1] * 2 * t * orbit.r; dirty = true;
   }
