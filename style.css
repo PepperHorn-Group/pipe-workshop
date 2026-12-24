@@ -67,3 +67,4 @@ dialog{width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overfl
 #own{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto;gap:8px;align-items:end}
 @media(max-width:860px){main{grid-template:minmax(250px,46%) minmax(0,1fr)/minmax(0,1fr)}#panel{border-left:0}h1{font-size:20px}.tools button{padding:0 10px;font-size:14px;min-height:40px}#top{top:8px;left:12px;right:12px;gap:4px 10px}#keys button{height:52px;font-size:17px}#keys{padding:6px 8px 8px}#live{bottom:70px;left:12px}nav button{padding:0 9px;min-height:46px}}
 @media(max-width:860px) and (orientation:landscape){main{grid-template:minmax(0,1fr)/minmax(0,1fr) 46%}}
+#body a{color:var(--blue);text-underline-offset:3px}

@@ -1,0 +1,59 @@
+# Pipe organ workshop
+
+> A plain-language guide to designing a home-made PVC pipe organ: a pipe length chart by note, open and capped pipes, mouths, folded bass, blowers and safety.
+
+- Free to use in a browser on a computer or phone, with nothing to install
+- Up to 30 pipes, C1 to C7, open or capped, straight or folded, with optional key holes
+- Makes a printable A4 PDF cut sheet with full-size templates
+- Lengths are calculated and have not yet been checked against a built pipe
+- Code: https://github.com/PepperHorn-Group/pipe-workshop (MIT licence)
+
+## Pages
+
+- [Pipe organ workshop](https://pipeorgan.creativeranges.org/): the interactive 3D workshop. It needs JavaScript and WebGL 2.
+- [How to design a pipe organ from PVC pipe](https://pipeorgan.creativeranges.org/guide.html): the same lessons as plain text, with questions and answers.
+
+## Topics in the guide
+
+- [PVC organ pipe length chart](https://pipeorgan.creativeranges.org/guide.html#lengths)
+- [Open or capped pipes](https://pipeorgan.creativeranges.org/guide.html#open-capped)
+- [How to fold a long bass pipe](https://pipeorgan.creativeranges.org/guide.html#folding)
+- [How the mouth makes a pipe speak](https://pipeorgan.creativeranges.org/guide.html#mouth)
+- [Choosing and setting up the blower](https://pipeorgan.creativeranges.org/guide.html#wind)
+- [From design to cut sheet](https://pipeorgan.creativeranges.org/guide.html#build)
+- [Building safely](https://pipeorgan.creativeranges.org/guide.html#safety)
+
+## Questions and answers
+
+### What is the Pipe organ workshop?
+
+It is a free 3D design tool for home-made organs built from PVC pipe. You choose up to 30 pipes, hear them, set up the blower, then save a PDF cut sheet. It runs in a web browser on a computer or phone.
+
+### How long does a PVC pipe need to be to play middle C?
+
+About 576 mm from the mouth to the end for an open pipe in 50 DWV, or about 283 mm for a capped pipe in 40 DWV, at 22 °C. Cut it 3% long and trim it to the note.
+
+### Why is a capped organ pipe half as long?
+
+The cap reflects the air wave back down the tube, so the wave travels the length twice as often in each cycle. A capped pipe therefore plays about an octave lower than an open pipe of the same length.
+
+### Does the diameter of an organ pipe change the note?
+
+A little. Length sets the note, but a wider pipe acts slightly longer than it is, so it needs to be cut a bit shorter. Diameter mostly changes the tone: wide pipes sound mellow and narrow ones sound brighter.
+
+### Does temperature change the tuning?
+
+Yes. Sound travels faster in warm air, so organ pipes go sharp as the room warms up. You can set the room temperature in the workshop.
+
+### Can one pipe play several notes?
+
+Yes. Holes in the side, like those on a recorder, raise the note as you open them. The workshop works out where to drill them.
+
+### How accurate are the pipe lengths?
+
+They use standard pipe acoustics, with corrections for the mouth and open end, and should be within about half a semitone before trimming. No pipe from this simulator has been built and measured yet, so make one test pipe first.
+
+## Related
+
+- [Piano workshop](https://piano.creativeranges.org/): take apart, repair and tune an upright piano
+- [Strat workshop](https://guitar.creativeranges.org/): fix, set up and wire an electric guitar
