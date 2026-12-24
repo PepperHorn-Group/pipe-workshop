@@ -5,7 +5,7 @@
   // at: what to ring (several selectors ring them together). tab: the panel to open first.
   const STEPS = [
     { at: ['#view'], title: 'This is your organ', text: 'Drag to turn it. Pinch or scroll to zoom. Tap a pipe to hear it and choose it.' },
-    { at: ['#keys'], title: 'Play it', text: 'Each key is a pipe. The small number shows how far it is from perfect pitch, in hundredths of a semitone. Dots are key holes. Try one now.' },
+    { at: ['#keys'], title: 'Play it', text: 'Each key is a pipe. The small number shows how far it is from perfect pitch, in hundredths of a semitone. Dots are key holes. On a computer, press the letter on a key, starting with Q for the lowest note.' },
     { at: ['#tune', '#hold', '#xray'], title: 'Listen and look inside', text: 'Play a tune on your design, hold several notes at once, or see the air moving in the pipes.' },
     { tab: 'designs', at: ['.list'], title: 'Start from a design', text: 'Load one of these, then change it. Undo brings back what you had. Save your own versions further down.' },
     { tab: 'pipe', at: ['#title', '#verdict', '#auto'], title: 'Change a pipe', text: 'Choose a note or pipe size, then let "Tune and voice it for me" work out the rest. The green line tells you if it should speak.' },
