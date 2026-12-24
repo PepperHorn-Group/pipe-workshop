@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pipe organ workshop</title>
+<meta name="claude:search" content="An interactive three.js simulator for designing a home-made PVC pipe organ. You pick pipe diameters, lengths, bends, caps, mouth cuts and key holes, or pick a note and have the pipe chosen for you, set the blower and spill hole, then play the organ and hear each pipe. It shows a 3D organ on a yellow ground with controls beside it, plus a marking-out list and a printable PDF cut sheet, and a short guided tour for new users. Also known as an organ pipe calculator or flue pipe voicing tool.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section id="stage" aria-label="The organ in 3D">
+    <canvas id="view"></canvas>
+    <div id="top">
+      <div class="brand"><h1>Pipe organ workshop</h1><button id="tourgo">Tour</button></div>
+      <div class="tools">
+        <button id="tune">Play a tune</button>
+        <button id="hold" aria-pressed="false">Hold notes</button>
+        <button id="xray" aria-pressed="false">See the air</button>
+      </div>
+    </div>
+    <p id="load">Loading the 3D view…</p>
+    <div id="live" aria-live="polite"></div>
+    <div id="keys" aria-label="Play the pipes"></div>
+  </section>
+  <section id="panel">
+    <nav role="tablist">
+      <button role="tab" data-tab="pipe">Pipe</button>
+      <button role="tab" data-tab="wind">Wind</button>
+      <button role="tab" data-tab="cuts">Cut list</button>
+      <button role="tab" data-tab="designs">Designs</button>
+      <button id="undo" title="Undo the last change">Undo</button>
+    </nav>
+    <div id="body"></div>
+  </section>
+</main>
+<dialog id="picker" aria-labelledby="pickh">
+  <div class="head"><h2 id="pickh">Add a pipe</h2><button id="pickx" aria-label="Close">×</button></div>
+  <div id="bynote"><h3>Pick a note</h3>
+    <div class="pair"><label for="want">Note<select id="want"></select></label><button id="wantgo" class="main">Add this pipe</button></div>
+    <p id="plan" aria-live="polite"></p></div>
+  <h3 id="bysize">Or pick a size</h3>
+  <p class="soft">Common Australian sizes, with the note each one suits and its outside measurement. DWV is drain and waste pipe.</p>
+  <div id="sizes"></div>
+  <form id="own"><label for="owns">Another size, outside mm<input type="number" id="owns" min="12" max="200" step="0.1" required></label><label for="ownw">Wall, mm<input type="number" id="ownw" min="0.5" max="12" step="0.1" value="3" required></label><button class="main">Add it</button></form>
+</dialog>
+<div id="ring" hidden></div>
+<div id="tour" role="dialog" aria-labelledby="tourh" aria-describedby="tourp" hidden>
+  <div class="head"><h2 id="tourh"></h2><button id="tourskip" aria-label="Close the tour">×</button></div>
+  <p id="tourp"></p>
+  <div class="foot"><span id="tourn" class="soft"></span><button id="tourback">Back</button><button id="tournext" class="main">Next</button></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="physics.js"></script>
+<script src="audio.js"></script>
+<script src="scene.js"></script>
+<script src="cutsheet.js"></script>
+<script src="app.js"></script>
+<script src="tour.js"></script>
+</body>
+</html>
